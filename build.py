@@ -1,6 +1,6 @@
 """Assemble the single-file app.
 
-  py build.py                 ->  dist/artifact.html  (body only; claude.ai adds the document skeleton)
+  py build.py                 ->  dist/artifact.html  (complete page for the claude.ai artifact)
                                   index.html, sw.js, manifest.webmanifest  (the phone site: an installable,
                                   offline-capable web app; icons/ comes from make_icons.py)
   py build.py --deploy DIR    ->  also copies the phone site into DIR (e.g. a GitHub Pages checkout)
@@ -115,12 +115,14 @@ def main():
     head = head.replace("<!--HEAD-->", "").strip()
     body = body.strip()
 
-    (ROOT / "dist").mkdir(exist_ok=True)
-    write(ROOT / "dist" / "artifact.html", head + "\n" + body + "\n")
+    doc_open = ("<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n"
+                "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n")
 
-    standalone = ("<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n"
-                  "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
-                  + PWA_HEAD + head + "\n</head>\n<body>\n" + body + "\n" + PWA_SCRIPT + "</body>\n</html>\n")
+    # claude.ai artifact: a complete page, without the phone site's offline/install pieces.
+    (ROOT / "dist").mkdir(exist_ok=True)
+    write(ROOT / "dist" / "artifact.html", doc_open + head + "\n</head>\n<body>\n" + body + "\n</body>\n</html>\n")
+
+    standalone = doc_open + PWA_HEAD + head + "\n</head>\n<body>\n" + body + "\n" + PWA_SCRIPT + "</body>\n</html>\n"
     write(ROOT / "index.html", standalone)
     digest = hashlib.sha256(standalone.encode("utf-8")).hexdigest()[:10]
     write(ROOT / "sw.js", SW.replace("__HASH__", digest))
