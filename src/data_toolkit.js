@@ -122,8 +122,12 @@ APZH.resources = [
     ['2026 自由作答題（PDF）', 'https://apcentral.collegeboard.org/media/pdf/ap26-frq-chinese-language.pdf', '最新一年的真題'],
     ['2025 自由作答題（PDF）', 'https://apcentral.collegeboard.org/media/pdf/ap25-frq-chinese-language.pdf', ''],
     ['2024 自由作答題（PDF）', 'https://apcentral.collegeboard.org/media/pdf/ap24-frq-chinese-language.pdf', ''],
-    ['Bluebook 練習', 'https://bluebook.collegeboard.org/students/practice', '考試軟體；考前一定要先熟悉介面'],
-    ['AP Digital Portfolio', 'https://digitalportfolio.collegeboard.org/', '一月領取專題資料包；4/30 前提交 PPR'],
+    ['Bluebook 練習', 'https://bluebook.collegeboard.org/students/practice', '考試軟體；AP Chinese 的試考一月開放'],
+    ['AP Classroom', 'https://apclassroom.collegeboard.org/', '登入後到 Course Guide → Project：官方範例專題（題目、資料包）和 Project Manual；也有一份新版練習考試'],
+    ['AP Digital Portfolio', 'https://digitalportfolio.collegeboard.org/', '一月底領取專題資料包；4/30 前交 PPR（Submit as final）'],
+    ['AP Digital Portfolio 學生使用手冊（PDF）', 'https://apcentral.collegeboard.org/media/pdf/ap-digital-portfolio-student-user-guide.pdf', '怎麼登入、怎麼確認「Registered for exam」；世界語言的 PPR 指引一月加入'],
+    ['2027 世界語言考試介紹影片', 'https://apstudents.collegeboard.org/ap-exams-what-to-know/digital-testing-exam-modes', '約 14 分鐘，示範 Bluebook 上的聽力和錄音流程'],
+    ['考場給 exam-only 考生的指南（PDF）', 'https://apcentral.collegeboard.org/media/pdf/ap-world-languages-exam-only.pdf', '2026/11 新出：給考場 Coordinator 看的時程和通知信，可以知道考場什麼時候會聯絡她'],
     ['學生版考試說明', 'https://apstudents.collegeboard.org/courses/ap-chinese-language-and-culture/assessment', '']
   ]},
   { group: '真實語料（繁體、臺灣）', items: [

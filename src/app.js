@@ -733,13 +733,18 @@ VIEW.plan = () => {
     </div>
   </section>
 
+  ${D.news ? `<section class="section"><details class="fold news" data-keep="news" ${daysBetween(D.news.date, today) <= 21 ? 'open' : ''}>
+    <summary>${esc(D.news.title)}<span class="date">　${md(D.news.date)} 更新</span></summary>
+    <ul>${D.news.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="small muted">${esc(D.news.source)}</p></details></section>` : ''}
+
   <section class="section">
     <div class="section-head"><h2>重要日期</h2><span class="small muted">${storageNote()}</span></div>
     <div class="card">${keyRows}</div>
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>2027 年新制考試</h2><span class="small muted">約 1 小時 50 分鐘</span></div>
+    <div class="section-head"><h2>2027 年新制考試</h2><span class="small muted">約 2 小時</span></div>
     <p class="lede">${esc(fmt.order)}</p>
     <div class="card tbl-wrap"><table class="fmt"><thead><tr><th>部分</th><th>配分</th><th>內容</th></tr></thead><tbody>
       ${fmt.sections.map(s => `<tr class="sec"><td>${s.s}　${esc(s.name)}</td><td>${s.weight}</td><td>${esc(s.time)}</td></tr>` + s.parts.map(p => `<tr><td>${esc(p.n)}</td><td class="num">${p.w}</td><td>${esc(p.d)}</td></tr>`).join('')).join('')}

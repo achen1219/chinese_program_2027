@@ -322,3 +322,6 @@ main, .top-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding
 }
 
 .synccode { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); user-select: all; }
+
+.news { border-color: var(--accent); }
+.news ul { margin: 0 0 8px; padding-left: 1.2em; display: grid; gap: 4px; }
