@@ -325,3 +325,8 @@ main, .top-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding
 
 .news { border-color: var(--accent); }
 .news ul { margin: 0 0 8px; padding-left: 1.2em; display: grid; gap: 4px; }
+
+.chip.who { background: var(--amber-soft); color: var(--amber); }
+.todo-h { font-size: 1rem; margin: 10px 0 2px; color: var(--muted); }
+.todo-h:first-child { margin-top: 0; }
+.task .small, .task .txt { overflow-wrap: anywhere; }

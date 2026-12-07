@@ -704,13 +704,18 @@ VIEW.plan = () => {
   const ph = D.phases[wk.phase];
   const today = localISO();
   const days = daysBetween(today, D.examDate);
-  const keyRows = D.keyDates.map(k => {
+  const whoChip = k => k.who === 'parent' ? '<span class="chip who">家長</span>' : k.who === 'both' ? '<span class="chip who">一起</span>' : '';
+  const todoRow = k => {
     const done = !!Store.checks[k.id];
-    const left = daysBetween(today, k.date);
-    const st = done ? '<span class="chip ok">完成</span>' : left < 0 ? '<span class="chip bad">已過期</span>' : left <= 14 ? `<span class="chip warn">剩 ${left} 天</span>` : '';
+    const left = k.date ? daysBetween(today, k.date) : null;
+    const st = done ? '<span class="chip ok">完成</span>' : left === null ? '' : left < 0 ? '<span class="chip bad">已過期</span>' : left <= 14 ? `<span class="chip warn">剩 ${left} 天</span>` : '';
     return `<div class="task ${done ? 'done' : ''}"><button class="cb" role="checkbox" aria-checked="${done}" aria-label="完成" data-act="check" data-key="${k.id}"></button>
-      <div class="stack" style="gap:2px"><div class="row" style="gap:8px"><span class="date">${md(k.date)}</span><span class="txt" style="font-weight:700">${esc(k.t)}</span>${st}</div><div class="small muted">${esc(k.d)}</div></div></div>`;
-  }).join('');
+      <div class="stack" style="gap:2px"><div class="row" style="gap:8px">${k.date ? `<span class="date">${md(k.date)}</span>` : ''}<span class="txt" style="font-weight:700">${esc(k.t)}</span>${whoChip(k)}${st}</div><div class="small muted">${esc(k.d)}</div></div></div>`;
+  };
+  const setupList = D.setup || [];
+  const todoAll = setupList.concat(D.keyDates);
+  const todoDone = todoAll.filter(k => Store.checks[k.id]).length;
+  const keyRows = (setupList.length ? `<h3 class="todo-h">一次性設定</h3>${setupList.map(todoRow).join('')}<h3 class="todo-h">有日期的待辦</h3>` : '') + D.keyDates.map(todoRow).join('');
   const fmt = D.examFormat;
   const weeksByPhase = D.phases.map(p => {
     const ws = D.weeks.filter(w => w.phase === p.n);
@@ -739,7 +744,8 @@ VIEW.plan = () => {
     <p class="small muted">${esc(D.news.source)}</p></details></section>` : ''}
 
   <section class="section">
-    <div class="section-head"><h2>重要日期</h2><span class="small muted">${storageNote()}</span></div>
+    <div class="section-head"><h2>待辦清單・重要日期</h2><span class="chip ${todoDone === todoAll.length ? 'ok' : 'acc'} num">完成 ${todoDone}/${todoAll.length}</span></div>
+    <p class="small muted">做完的打勾，已經完成的事也可以直接勾起來。標「家長」的由家長處理，標「一起」的兩人一起確認。${esc(storageNote())}</p>
     <div class="card">${keyRows}</div>
   </section>
 

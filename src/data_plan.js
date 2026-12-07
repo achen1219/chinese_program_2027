@@ -4,18 +4,31 @@ window.APZH = window.APZH || {};
 
 APZH.examDate = '2027-05-13';
 
+// One-time setup: no date. who: 'parent' = 家長辦, 'both' = 一起辦, omitted = 她自己。
+APZH.setup = [
+  { id: 's1', t: '把這個網站加到手機主畫面', d: 'iPhone：用 Safari 打開 → 分享 → 加入主畫面。Android：用 Chrome 打開 → 右上角選單 → 加到主畫面。第一次在有 Wi-Fi 的地方打開，之後沒有網路也能用。' },
+  { id: 's2', t: '手機開啟同步，把同步碼傳給家長', d: '紀錄 → 開啟同步，會出現 12 個字母和數字的同步碼。同步碼就是鑰匙，只給家人。' },
+  { id: 's3', t: '電腦連上同步', d: '在電腦用瀏覽器打開同一個網站（網址和手機上的一樣）→ 紀錄 → 輸入同步碼 → 連結。之後手機和電腦的紀錄、勾選都會一樣。' },
+  { id: 's4', t: '手機和電腦都裝好注音輸入法', d: '通勤用手機寫作，在家用電腦鍵盤寫作，兩邊都要能打注音。' },
+  { id: 's5', who: 'parent', t: '（可選）家長的手機或電腦也輸入同一組同步碼', d: '可以看到她的紀錄，也能在「紀錄」裡寫評語，評語會同步給她。不需要的話直接打勾。' }
+];
+
 APZH.keyDates = [
-  { id: 'k1', date: '2026-10-30', t: '確認考場：找到願意讓她以 exam-only 身分應考的學校', d: '自己的學校優先；沒有 AP 的話，聯絡附近高中的 AP Coordinator。問三件事：收不收校外考生、校內報名截止日、另收哪些費用。最好同時聯絡 2–3 所。' },
-  { id: 'k2', date: '2026-10-30', t: '未滿 13 歲：申請 College Board 帳號的家長同意書', d: '13 歲以下不能自己開 College Board 帳號。請 Coordinator 提供同意書，家長簽名後寄回 College Board，對方會寄來帳號資料。' },
-  { id: 'k3', date: '2026-11-13', t: 'College Board 訂考截止（學校內部截止通常更早）', d: '考試費 US$99。11/14 至 2027/3/12 補訂另加 US$40。今年 College Board 特別允許：學校若較晚才替 exam-only 考生訂世界語言考試，可以打給 AP Services 申請免收遲訂費。' },
-  { id: 'k4', date: '2026-12-15', t: '十二月：確認她已用 join code 加入考場的 exam-only section', d: '加入後才會出現在考場的 AP Digital Portfolio 名單上。College Board 提醒：不在名單上的學生，一月底拿不到專題資料包。Coordinator 十二月應該會寄第一封信，沒收到就主動聯絡。' },
-  { id: 'k10', date: '2026-12-18', t: '問 Coordinator：考試設備和耳機由學校提供還是自備？', d: '考試要用有鍵盤的 Windows／Mac 電腦、iPad 或學校管理的 Chromebook，加有線麥克風耳機（不能用無線）。注音輸入法必須事先裝在那台考試設備上。問清楚是哪一種設備，平常就在同一種設備上練打字。' },
-  { id: 'k11', date: '2027-01-20', t: '一月：Bluebook 開放 AP Chinese 試考（test preview）', d: '用 College Board 帳號登入 Bluebook 就能做。先熟悉介面：把題目切換成繁體、選注音輸入、試一次錄音流程。' },
-  { id: 'k5', date: '2027-01-31', t: '一月底：Course Project Packet 公布（AP Digital Portfolio）', d: '2026–27 主題：Unit 3 藝術與創意，以「音樂」為切入點，探討文化產物、習俗與觀點。資料包含題目說明和 6–8 份資料來源，一月底自動出現在 AP Digital Portfolio；Coordinator 會在二月第一週提醒。PPR 的填寫方式也在一月公布。' },
+  { id: 'k1', who: 'parent', date: '2026-10-30', t: '找到願意讓她以 exam-only 身分應考的學校', d: '自己的學校優先；沒有 AP 的話，聯絡附近高中的 AP Coordinator。問三件事：收不收校外考生、校內報名截止日、另收哪些費用。最好同時聯絡 2–3 所。' },
+  { id: 'k2', who: 'parent', date: '2026-10-30', t: '未滿 13 歲：申請 College Board 帳號的家長同意書', d: '13 歲以下不能自己開 College Board 帳號。請 Coordinator 提供同意書，家長簽名後寄回 College Board，對方會寄來帳號資料。已滿 13 歲的話直接打勾。' },
+  { id: 'k3', who: 'parent', date: '2026-11-13', t: '確認考場已替她訂考（College Board 11/13 截止）', d: '考試費 US$99。學校內部截止通常更早。11/14 至 2027/3/12 補訂另加 US$40。' },
+  { id: 'k13', who: 'parent', date: '2026-12-15', t: '如果 11/13 之後才訂考：請考場申請免收 US$40 遲訂費', d: '今年 College Board 特別允許：學校較晚才替 exam-only 考生訂世界語言考試，可以打給 AP Services 申請免收遲訂費。準時訂好的話直接打勾。' },
+  { id: 'k4', who: 'both', date: '2026-12-15', t: '確認她已用 join code 加入考場的 exam-only section', d: 'Coordinator 給 join code，她在 My AP 輸入。加入後才會出現在考場的 AP Digital Portfolio 名單上；不在名單上的學生，一月底拿不到專題資料包。Coordinator 十二月應該會寄第一封信，沒收到就主動聯絡。' },
+  { id: 'k10', who: 'parent', date: '2026-12-18', t: '問 Coordinator：考試設備由學校提供還是自備？是哪一種？', d: '考試要用有鍵盤的 Windows／Mac 電腦、iPad 或學校管理的 Chromebook。' },
+  { id: 'k14', who: 'parent', date: '2026-12-18', t: '問 Coordinator：有線麥克風耳機由學校提供還是自備？', d: '一定要有線、有麥克風，不能用無線耳機。自備的話先買好，在家練口說時就用它。' },
+  { id: 'k15', who: 'parent', date: '2026-12-18', t: '確認考試設備會裝好注音輸入法（Bopomofo）', d: '考試的輸入法要事先裝在考試設備上。自備設備就自己裝；學校的設備請 Coordinator 確認會裝注音，不是只有拼音。' },
+  { id: 'k16', date: '2027-01-08', t: '開始在和考試同一種設備上練打字', d: '知道考試設備是哪一種以後（電腦、iPad 或 Chromebook），每週的鍵盤寫作就在同一種設備上做。' },
+  { id: 'k11', date: '2027-01-20', t: '做一次 Bluebook 的 AP Chinese 試考（test preview）', d: '一月開放。用 College Board 帳號登入 Bluebook，熟悉介面：把題目切換成繁體、選注音輸入、試一次錄音流程。' },
+  { id: 'k5', date: '2027-01-31', t: '打開專題資料包（AP Digital Portfolio，一月底公布）', d: '2026–27 主題：Unit 3 藝術與創意，以「音樂」為切入點，探討文化產物、習俗與觀點。資料包含題目說明和 6–8 份資料來源；Coordinator 會在二月第一週提醒。PPR 的填寫方式也在一月公布。' },
   { id: 'k12', date: '2027-02-05', t: '確認 AP Digital Portfolio 顯示「Registered for exam」', d: '在 Class Summary 頁的進度表左上角看到綠色勾勾，才表示她在考場的訂考名單上。顯示 Not Yet Registered 的話，馬上找 Coordinator。' },
-  { id: 'k6', date: '2027-04-23', t: '自訂截止：PPR 完成並上傳', d: '比官方截止早一週。Coordinator 可能另訂更早的校內截止，以那個日期為準。' },
-  { id: 'k7', date: '2027-04-30', t: '官方截止：PPR 按「Submit as final」（美東時間晚上 11:59）', d: 'Personalized Project Reference 是有字數限制的大綱，會印成一頁（附姓名和 AP ID），考試當天由考場發給她。只存草稿不算交出，狀態要顯示 Submitted。沒交 PPR 仍然可以考、不扣分，但報告時就沒有大綱可看。' },
-  { id: 'k8', date: '2027-05-06', t: '考前設備：注音輸入法、有線麥克風耳機、Bluebook 考試設定', d: '確認考試設備已裝好注音輸入法。耳機只在聽力和錄音時戴，其他時間監考會請大家拿下。確認 College Board 帳號密碼，存好的密碼在考場不能用。' },
+  { id: 'k6', date: '2027-04-23', t: '自訂截止：PPR 完成並交出', d: '比官方截止早一週。Coordinator 可能另訂更早的校內截止，以那個日期為準。交出後印一份，確認看得清楚。' },
+  { id: 'k7', date: '2027-04-30', t: '官方截止：確認 PPR 狀態是 Submitted（美東時間晚上 11:59）', d: 'Personalized Project Reference 是有字數限制的大綱，會印成一頁（附姓名和 AP ID），考試當天由考場發給她。只存草稿不算交出，要按「Submit as final」。沒交 PPR 仍然可以考、不扣分，但報告時就沒有大綱可看。' },
+  { id: 'k8', who: 'both', date: '2027-05-06', t: '考前設備檢查：注音輸入法、有線麥克風耳機、Bluebook 考試設定、帳號密碼', d: '確認考試設備已裝好注音輸入法。耳機只在聽力和錄音時戴，其他時間監考會請大家拿下。存好的密碼在考場不能用，要記得 College Board 帳號密碼。' },
   { id: 'k9', date: '2027-05-13', t: 'AP Chinese 考試（週四，Session 2 下午場）', d: '美國本土考場下午 12 點開始，全程約 2 小時。向考場確認報到時間和地點。補考週是 5/17–5/21。' }
 ];
 
@@ -127,7 +140,7 @@ APZH.weeks = [
     '廣泛聽：每週聽不同華語地區的音樂（臺灣、香港、中國大陸、新馬、海外華人社群），記下在什麼場合聽到、誰在聽',
     '圖表聽力 [[L09]]',
     '電子郵件 [[E06]]、問答練習 [[QA]]',
-    '確認已加入考場的 exam-only section，並問 Coordinator 考試設備的事（見「重要日期」）',
+    '完成「待辦清單」上十二月的事：exam-only section、考試設備、耳機、注音輸入法',
     '登入 AP Classroom，到 Course Guide → Project 看官方範例專題的題目和資料包（練習用，不是正式題目）' ] },
   { w: 10, start: '2026-12-14', phase: 1, unit: 3, title: '單元三 藝術與創意', tasks: [
     '第一次完整寫作測驗：[[S06]]＋[[E07]]，兩題共 30 分鐘',
